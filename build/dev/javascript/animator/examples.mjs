@@ -21,7 +21,13 @@ export const all = /* @__PURE__ */ listPrepend(
           "tree",
           "fn draw(shape_slider: Int) -> List(Path) {\n  let depth = 4 + shape_slider / 20\n  branch(Point(0, 420), Point(0, -220), 0, depth)\n}\n\nfn branch(p: Point, d: Point, level: Int, depth: Int) -> List(Path) {\n  case level == depth {\n    True -> []\n    False -> {\n      let q = Point(p.x + d.x, p.y + d.y)\n      let left = Point({ d.x - d.y } / 2, { d.y + d.x } / 2)\n      let right = Point({ d.x + d.y } / 2, { d.y - d.x } / 2)\n      [\n        Path(Line(p, q), level * 4, level * 4 + 4, depth - level),\n        ..list.append(\n          branch(q, left, level + 1, depth),\n          branch(q, right, level + 1, depth),\n        )\n      ]\n    }\n  }\n}\n",
         ],
-        $List$Empty$const,
+        listPrepend(
+          [
+            "ink_study",
+            "fn draw(shape_slider: Int) -> List(Path) {\n  let n = 4 + shape_slider / 12\n  list.flatten([\n    halo(n),\n    [\n      Path(Ink(Polygon([\n        Point(0, -90),\n        Point(78, 64),\n        Point(-78, 64),\n      ]), teal()), 4, 14, 3),\n      Path(Ink(Curve(Point(-220, 160), Point(0, -30), Point(220, 160)), white()), 0, 16, 3),\n      Path(Ink(Circle(Point(0, 0), 28), gold()), 14, 22, 4),\n    ],\n  ])\n}\n\nfn halo(n: Int) -> List(Path) {\n  case n > 0 {\n    True -> [\n      Path(Ink(Arc(Point(0, 0), 110 + n * 22, n * 47, 240), hue(n)), n * 2, n * 2 + 10, 3),\n      ..halo(n - 1)\n    ]\n    False -> []\n  }\n}\n\nfn hue(n: Int) -> Color {\n  case n % 5 {\n    0 -> red()\n    1 -> orange()\n    2 -> gold()\n    3 -> blue()\n    _ -> purple()\n  }\n}\n",
+          ],
+          $List$Empty$const,
+        ),
       ),
     ),
   ),

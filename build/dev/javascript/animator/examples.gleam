@@ -93,4 +93,43 @@ fn branch(p: Point, d: Point, level: Int, depth: Int) -> List(Path) {
 }
 ",
   ),
+  #(
+    "ink_study",
+    "fn draw(shape_slider: Int) -> List(Path) {
+  let n = 4 + shape_slider / 12
+  list.flatten([
+    halo(n),
+    [
+      Path(Ink(Polygon([
+        Point(0, -90),
+        Point(78, 64),
+        Point(-78, 64),
+      ]), teal()), 4, 14, 3),
+      Path(Ink(Curve(Point(-220, 160), Point(0, -30), Point(220, 160)), white()), 0, 16, 3),
+      Path(Ink(Circle(Point(0, 0), 28), gold()), 14, 22, 4),
+    ],
+  ])
+}
+
+fn halo(n: Int) -> List(Path) {
+  case n > 0 {
+    True -> [
+      Path(Ink(Arc(Point(0, 0), 110 + n * 22, n * 47, 240), hue(n)), n * 2, n * 2 + 10, 3),
+      ..halo(n - 1)
+    ]
+    False -> []
+  }
+}
+
+fn hue(n: Int) -> Color {
+  case n % 5 {
+    0 -> red()
+    1 -> orange()
+    2 -> gold()
+    3 -> blue()
+    _ -> purple()
+  }
+}
+",
+  ),
 ]

@@ -11,6 +11,18 @@ pub type Point {
 
 pub type Shape {
   Line(start: Point, end: Point)
+  // A full circle. radius is a distance in world units.
+  Circle(center: Point, radius: Float)
+  // Part of a circle. Angles are degrees: 0 points right, and a positive sweep
+  // travels clockwise, matching this canvas where y grows downward.
+  Arc(center: Point, radius: Float, start_angle: Float, sweep: Float)
+  // An outline through the points in order. The renderer closes it.
+  Polygon(points: List(Point))
+  // A quadratic curve that leaves start, bends toward control, and arrives at end.
+  Curve(start: Point, control: Point, end: Point)
+  // The inner shape, stroked in color ("#rrggbb") instead of the default ink.
+  // An outer Ink replaces an inner one.
+  Ink(shape: Shape, color: String)
 }
 
 pub type Path {

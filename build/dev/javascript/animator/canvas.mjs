@@ -187,3 +187,13 @@ function drawUpToU(p, u) {
   ctx.stroke();
 }
 
+// Used while sampling circles and arcs into polylines. The canvas y axis points
+// down, and the Gleam renderer treats angle 0 as pointing right.
+export function sin(x) {
+  return Math.sin(x);
+}
+
+export function cos(x) {
+  return Math.cos(x);
+}
+

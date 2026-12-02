@@ -31,6 +31,15 @@ pub const constructors: List(Constructor) = [
   #("Point", ["x", "y"]),
   #("Line", ["start", "end"]),
   #("Path", ["shape", "start", "end", "thickness"]),
+  // Extension shapes. Point, Line, and Path are unchanged. Color is a separate
+  // record, and Ink wraps any shape, so a line can be colored without a new
+  // field on Line.
+  #("Circle", ["center", "radius"]),
+  #("Arc", ["center", "radius", "start_angle", "sweep"]),
+  #("Polygon", ["points"]),
+  #("Curve", ["start", "control", "end"]),
+  #("Color", ["r", "g", "b"]),
+  #("Ink", ["shape", "color"]),
 ]
 
 /// The name-to-value bindings of a local frame (an immutable Gleam Dict).
@@ -106,12 +115,13 @@ fn eval(expr: Expr, env: Env) -> Result(Value, EvalError) {
     LiteralBool(b) -> Ok(VBool(b))
     LiteralInt(n) -> Ok(VInt(n))
     LiteralList(elems, rest) -> eval_list(elems, rest, env)
-    Call(fn_expr, operands) -> case eval(fn_expr, env), list.try_map(operands, fn(x) {eval(x, env)}) {
-      Ok(a), Ok(b) -> apply(a, b)
-      Error(a), _ -> Error(a)
-      _, Error(b) -> Error(b)
-    }
-    
+    Call(fn_expr, operands) ->
+      case eval(fn_expr, env), list.try_map(operands, fn(x) { eval(x, env) }) {
+        Ok(a), Ok(b) -> apply(a, b)
+        Error(a), _ -> Error(a)
+        _, Error(b) -> Error(b)
+      }
+
     // Evaluate the expression v exactly once, then extend env to include
     // the name bound to its value; finally, evaluate the body of the let.
     Let(name, v, body) ->
@@ -122,13 +132,14 @@ fn eval(expr: Expr, env: Env) -> Result(Value, EvalError) {
       }
     Case(subject, arms) ->
       case eval(subject, env) {
-        Ok(value) -> case find_arm(value, arms) {
-          Ok(#(bindings, body)) -> eval(body, extend(env, bindings))
-          Error(_) -> Error(errors.NoMatchingCase)
-        }
+        Ok(value) ->
+          case find_arm(value, arms) {
+            Ok(#(bindings, body)) -> eval(body, extend(env, bindings))
+            Error(_) -> Error(errors.NoMatchingCase)
+          }
         Error(e) -> Error(e)
       }
-      
+
     Lambda(params, body) ->
       // YOUR CODE HERE (replace the code below)
       Ok(VFunc(UserFn("lambda", params, body, env)))
@@ -151,8 +162,7 @@ fn eval_list(
   case list.try_map(elems, fn(e) { eval(e, env) }), rest {
     Error(e), _ -> Error(e)
     // YOUR CODE HERE (replace the code below)
-    Ok(head), None ->
-      Ok(VList(head))
+    Ok(head), None -> Ok(VList(head))
     Ok(head), Some(r) ->
       case eval(r, env) {
         // YOUR CODE HERE (replace the code below)

@@ -54,8 +54,23 @@ fn builtins() -> Bindings {
     int_cmp(">", fn(x, y) { x > y }),
     int_cmp("<=", fn(x, y) { x <= y }),
     int_cmp(">=", fn(x, y) { x >= y }),
+    // Named colors for the Ink wrapper. Each is Color(r, g, b).
+    color("red", 214, 68, 68),
+    color("orange", 232, 138, 46),
+    color("gold", 240, 200, 80),
+    color("green", 90, 184, 110),
+    color("teal", 70, 190, 180),
+    color("blue", 90, 150, 230),
+    color("purple", 170, 120, 220),
+    color("pink", 230, 120, 170),
+    color("white", 240, 236, 220),
+    color("black", 24, 24, 32),
     ..list.append(constructors(), list_builtins())
   ])
+}
+
+fn color(name: String, r: Int, g: Int, b: Int) -> #(String, Value) {
+  builtin(name, 0, fn(_) { Ok(VData("Color", [VInt(r), VInt(g), VInt(b)])) })
 }
 
 // Every record type's constructor, taking one argument per field. The field

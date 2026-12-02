@@ -205,12 +205,26 @@ function starter_library() {
   }
 }
 
+function with_new_examples(saved) {
+  let starter = starter_library();
+  let added = $list.filter(
+    starter.drawings,
+    (drawing) => {
+      return $list.all(
+        saved.drawings,
+        (have) => { return have.name !== drawing.name; },
+      );
+    },
+  );
+  return new $data.Library(saved.open, $list.append(saved.drawings, added));
+}
+
 export function init(_) {
   let _block;
   let $ = $data.load_library();
   if ($ instanceof Ok) {
     let library = $[0];
-    _block = library;
+    _block = with_new_examples(library);
   } else {
     _block = starter_library();
   }
@@ -885,15 +899,15 @@ export function main() {
       "let_assert",
       FILEPATH,
       "app",
-      528,
+      539,
       "main",
       "Pattern match failed, no pattern matched the value.",
       {
         value: $,
-        start: 15232,
-        end: 15281,
-        pattern_start: 15243,
-        pattern_end: 15248
+        start: 15692,
+        end: 15741,
+        pattern_start: 15703,
+        pattern_end: 15708
       }
     )
   }

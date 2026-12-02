@@ -8,8 +8,12 @@ import evaluator.{type GlobalFrame, type Value, VData, VInt, VList}
 import gleam/int
 import gleam/list
 import gleam/result
+import gleam/string
 import limits
-import shape.{type Path, type Point, type Shape, Line, Path, Point}
+import shape.{
+  type Path, type Point, type Shape, Arc, Circle, Curve, Ink, Line, Path, Point,
+  Polygon,
+}
 
 /// Call the program's draw function on shape_slider, returning its list of
 /// paths or the evaluation error, so the app can show failures.
@@ -53,7 +57,57 @@ fn to_shape(v: Value) -> Result(Shape, EvalError) {
       use b <- result.try(to_point(end))
       Ok(Line(a, b))
     }
+    VData("Circle", [center, VInt(radius)]) -> {
+      use c <- result.try(to_point(center))
+      Ok(Circle(c, int.to_float(radius)))
+    }
+    VData("Arc", [center, VInt(radius), VInt(start_angle), VInt(sweep)]) -> {
+      use c <- result.try(to_point(center))
+      Ok(Arc(
+        c,
+        int.to_float(radius),
+        int.to_float(start_angle),
+        int.to_float(sweep),
+      ))
+    }
+    VData("Polygon", [VList(items)]) -> {
+      use points <- result.try(list.try_map(items, to_point))
+      Ok(Polygon(points))
+    }
+    VData("Curve", [start, control, end]) -> {
+      use a <- result.try(to_point(start))
+      use c <- result.try(to_point(control))
+      use b <- result.try(to_point(end))
+      Ok(Curve(a, c, b))
+    }
+    VData("Ink", [shape, color]) -> {
+      use inner <- result.try(to_shape(shape))
+      use hex <- result.try(to_color(color))
+      Ok(Ink(inner, hex))
+    }
     _ -> Error(BadDrawing("a Path's shape must be a recognized shape"))
+  }
+}
+
+fn to_color(v: Value) -> Result(String, EvalError) {
+  case v {
+    VData("Color", [VInt(r), VInt(g), VInt(b)]) ->
+      Ok("#" <> hex_byte(r) <> hex_byte(g) <> hex_byte(b))
+    _ -> Error(BadDrawing("expected a Color"))
+  }
+}
+
+fn hex_byte(n: Int) -> String {
+  let n = int.clamp(n, 0, 255)
+  case int.to_base_string(n, 16) {
+    Ok(digits) -> {
+      let digits = string.lowercase(digits)
+      case string.length(digits) {
+        1 -> "0" <> digits
+        _ -> digits
+      }
+    }
+    Error(_) -> "00"
   }
 }
 

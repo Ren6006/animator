@@ -88,7 +88,7 @@ pub type Msg {
 
 pub fn init(_flags: Nil) -> #(Model, Effect(Msg)) {
   let library = case data.load_library() {
-    Ok(library) -> library
+    Ok(library) -> with_new_examples(library)
     Error(Nil) -> starter_library()
   }
   let source = library_source(library)
@@ -122,6 +122,17 @@ fn starter_library() -> data.Library {
     [data.Drawing(name:, ..), ..] -> data.Library(open: name, drawings:)
     [] -> data.Library(open: "", drawings: [])
   }
+}
+
+// Keep saved drawings, and add any example that was introduced later so a new
+// example shows up in the menu without erasing edits.
+fn with_new_examples(saved: data.Library) -> data.Library {
+  let starter = starter_library()
+  let added =
+    list.filter(starter.drawings, fn(drawing) {
+      list.all(saved.drawings, fn(have) { have.name != drawing.name })
+    })
+  data.Library(..saved, drawings: list.append(saved.drawings, added))
 }
 
 fn library_source(library: data.Library) -> String {

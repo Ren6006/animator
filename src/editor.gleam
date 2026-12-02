@@ -81,6 +81,34 @@ fn functions() -> List(RefEntry) {
     ),
     RefEntry("Line(start: Point, end: Point)", "a straight-line shape"),
     RefEntry(
+      "Circle(center: Point, radius: Int)",
+      "a circle; radius is a distance on the canvas",
+    ),
+    RefEntry(
+      "Arc(center, radius: Int, start_angle: Int, sweep: Int)",
+      "part of a circle, in degrees: 0 is right, positive sweep goes clockwise",
+    ),
+    RefEntry(
+      "Polygon(points: List(Point))",
+      "a closed outline through the points, in order",
+    ),
+    RefEntry(
+      "Curve(start: Point, control: Point, end: Point)",
+      "a quadratic curve bent toward control",
+    ),
+    RefEntry(
+      "Color(r: Int, g: Int, b: Int)",
+      "a stroke color; each channel is 0 to 255",
+    ),
+    RefEntry(
+      "red() orange() gold() green() teal()",
+      "named colors, also blue() purple() pink() white() black()",
+    ),
+    RefEntry(
+      "Ink(shape, color: Color)",
+      "the same shape, stroked in color instead of the default",
+    ),
+    RefEntry(
       "Path(shape, start: Int, end: Int, thickness: Int)",
       "draws a shape between times `start` and `end`, in 1/10 s (end <= start draws it instantly)",
     ),

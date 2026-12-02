@@ -7,6 +7,7 @@ import * as $html from "../lustre/lustre/element/html.mjs";
 import * as $event from "../lustre/lustre/event.mjs";
 import { mountEditor as do_mount } from "./editor_ffi.mjs";
 import {
+  toList,
   List$Empty$const as $List$Empty$const,
   prepend as listPrepend,
   CustomType as $CustomType,
@@ -112,34 +113,50 @@ function ref_group(title, entries) {
 }
 
 function functions() {
-  return listPrepend(
+  return toList([
     new RefEntry(
       "random(min: Int, max: Int) -> Int",
       "a random int in [min, max)",
     ),
-    listPrepend(
-      new RefEntry("abs(n: Int) -> Int", "the absolute value of `n`"),
-      listPrepend(
-        new RefEntry(
-          "Point(x: Int, y: Int)",
-          "a point on the canvas: (0, 0) is the center, x and y run from -500 to 500, and y grows downward",
-        ),
-        listPrepend(
-          new RefEntry(
-            "Line(start: Point, end: Point)",
-            "a straight-line shape",
-          ),
-          listPrepend(
-            new RefEntry(
-              "Path(shape, start: Int, end: Int, thickness: Int)",
-              "draws a shape between times `start` and `end`, in 1/10 s (end <= start draws it instantly)",
-            ),
-            $List$Empty$const,
-          ),
-        ),
-      ),
+    new RefEntry("abs(n: Int) -> Int", "the absolute value of `n`"),
+    new RefEntry(
+      "Point(x: Int, y: Int)",
+      "a point on the canvas: (0, 0) is the center, x and y run from -500 to 500, and y grows downward",
     ),
-  );
+    new RefEntry("Line(start: Point, end: Point)", "a straight-line shape"),
+    new RefEntry(
+      "Circle(center: Point, radius: Int)",
+      "a circle; radius is a distance on the canvas",
+    ),
+    new RefEntry(
+      "Arc(center, radius: Int, start_angle: Int, sweep: Int)",
+      "part of a circle, in degrees: 0 is right, positive sweep goes clockwise",
+    ),
+    new RefEntry(
+      "Polygon(points: List(Point))",
+      "a closed outline through the points, in order",
+    ),
+    new RefEntry(
+      "Curve(start: Point, control: Point, end: Point)",
+      "a quadratic curve bent toward control",
+    ),
+    new RefEntry(
+      "Color(r: Int, g: Int, b: Int)",
+      "a stroke color; each channel is 0 to 255",
+    ),
+    new RefEntry(
+      "red() orange() gold() green() teal()",
+      "named colors, also blue() purple() pink() white() black()",
+    ),
+    new RefEntry(
+      "Ink(shape, color: Color)",
+      "the same shape, stroked in color instead of the default",
+    ),
+    new RefEntry(
+      "Path(shape, start: Int, end: Int, thickness: Int)",
+      "draws a shape between times `start` and `end`, in 1/10 s (end <= start draws it instantly)",
+    ),
+  ]);
 }
 
 function inputs() {

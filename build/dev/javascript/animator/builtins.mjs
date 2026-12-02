@@ -232,6 +232,27 @@ function constructors() {
   );
 }
 
+function color(name, r, g, b) {
+  return builtin(
+    name,
+    0,
+    (_) => {
+      return new Ok(
+        new VData(
+          "Color",
+          listPrepend(
+            new VInt(r),
+            listPrepend(
+              new VInt(g),
+              listPrepend(new VInt(b), $List$Empty$const),
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}
+
 function int_cmp(name, op) {
   return builtin(
     name,
@@ -515,7 +536,45 @@ function builtins() {
                                 int_cmp("<=", (x, y) => { return x <= y; }),
                                 listPrepend(
                                   int_cmp(">=", (x, y) => { return x >= y; }),
-                                  $list.append(constructors(), list_builtins()),
+                                  listPrepend(
+                                    color("red", 214, 68, 68),
+                                    listPrepend(
+                                      color("orange", 232, 138, 46),
+                                      listPrepend(
+                                        color("gold", 240, 200, 80),
+                                        listPrepend(
+                                          color("green", 90, 184, 110),
+                                          listPrepend(
+                                            color("teal", 70, 190, 180),
+                                            listPrepend(
+                                              color("blue", 90, 150, 230),
+                                              listPrepend(
+                                                color("purple", 170, 120, 220),
+                                                listPrepend(
+                                                  color("pink", 230, 120, 170),
+                                                  listPrepend(
+                                                    color(
+                                                      "white",
+                                                      240,
+                                                      236,
+                                                      220,
+                                                    ),
+                                                    listPrepend(
+                                                      color("black", 24, 24, 32),
+                                                      $list.append(
+                                                        constructors(),
+                                                        list_builtins(),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
